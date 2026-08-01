@@ -206,7 +206,8 @@
         var btn = document.getElementById("single-add");
         var qty = document.getElementById("quantity");
         if (!btn || !qty) { return; }
-        btn.addEventListener("click", function() {
+        btn.addEventListener("click", function(e) {
+            e.preventDefault();
             var n = parseInt(qty.value, 10) || 1;
             var name = btn.getAttribute("data-name");
             var price = parseFloat(btn.getAttribute("data-price"));
@@ -245,6 +246,9 @@
         clearCart: clearCart,
         readCart: readCart,
         totals: totals,
-        money: money
+        money: money,
+        renderCart: renderCart,
+        renderCheckout: renderCheckout,
+        wireSingle: wireSingle
     };
 })();
