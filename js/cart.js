@@ -184,16 +184,26 @@
         if (!summary) { return; }
         var cart = readCart();
         if (cart.length === 0) {
-            summary.innerHTML = '<p class="text-center py-4">Your cart is empty - <a href="shop.html">browse the shop</a> first.</p>';
+            summary.innerHTML = '<div class="cart-detail cart-total ftco-bg-dark p-3 p-md-4 text-center">' +
+                '<h3 class="billing-heading mb-3">Your Order</h3>' +
+                '<p class="mb-3">Your cart is empty. Head to the shop and fill it with something roasted this week.</p>' +
+                '<p class="mb-0"><a href="shop.html" class="btn btn-primary py-3 px-4">Browse the Shop</a></p></div>';
             return;
         }
         var html = '<div class="cart-detail cart-total ftco-bg-dark p-3 p-md-4"><h3 class="billing-heading mb-4">Your Order</h3>';
+        html += '<div class="checkout-items">';
         for (var i = 0; i < cart.length; i++) {
-            html += '<p class="d-flex"><span>' + escapeHtml(cart[i].name) + ' &times; ' + cart[i].qty + '</span><span>' + money(cart[i].price * cart[i].qty) + '</span></p>';
+            var item = cart[i];
+            html += '<div class="checkout-item d-flex align-items-center mb-3">' +
+                '<div class="checkout-item-img" style="background-image:url(' + item.img + ');"></div>' +
+                '<div class="checkout-item-name">' + escapeHtml(item.name) + ' <span class="checkout-item-qty">x ' + item.qty + '</span></div>' +
+                '<div class="checkout-item-price">' + money(item.price * item.qty) + '</div>' +
+                '</div>';
         }
+        html += '</div>';
         var t = totals(cart);
         html += '<hr><p class="d-flex"><span>Subtotal</span><span>' + money(t.subtotal) + '</span></p>' +
-            '<p class="d-flex"><span>Delivery</span><span>' + money(t.delivery) + '</span></p>' +
+            '<p class="d-flex"><span>Delivery</span><span>' + (t.delivery === 0 ? '<span class="text-primary">FREE</span>' : money(t.delivery)) + '</span></p>' +
             '<p class="d-flex total-price"><span>Total</span><span>' + money(t.total) + '</span></p>' +
             '<input type="hidden" name="order_total" value="' + money(t.total) + '">' +
             '<input type="hidden" name="order_items" value="' + escapeAttr(cart.map(function(c) { return c.name + " x" + c.qty; }).join(", ")) + '">' +

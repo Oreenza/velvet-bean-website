@@ -1201,6 +1201,38 @@ h1, h2, h3, h4, h5,
 	&.cart-total{
 		border: none;
 	}
+	.checkout-items{
+		margin-bottom: 5px;
+	}
+	.checkout-item{
+		.checkout-item-img{
+			width: 52px;
+			height: 52px;
+			flex-shrink: 0;
+			background-size: cover;
+			background-position: center;
+			border-radius: 4px;
+		}
+		.checkout-item-name{
+			flex: 1;
+			margin-left: 12px;
+			font-size: 14px;
+			font-weight: 500;
+			color: $white;
+			.checkout-item-qty{
+				color: rgba(255,255,255,.5);
+				font-weight: 400;
+				font-size: 13px;
+			}
+		}
+		.checkout-item-price{
+			margin-left: 10px;
+			color: $primary;
+			font-size: 14px;
+			font-weight: 500;
+			white-space: nowrap;
+		}
+	}
 	.btn-primary{
 		display: block;
 		width: 100%;
